@@ -1,0 +1,44 @@
+Q:MyBatis和JDBC对比优势？
+A:封装重复连接、Statement、结果集代码；XML/注解写SQL，解耦Java代码；自动映射实体类，支持动态SQL。
+
+Q:MyBatis #{} 和 ${} 区别？
+A:#{}预编译参数，防止SQL注入，自动加引号；${}直接字符串拼接，存在注入风险，仅用于表名、字段名。
+
+Q:MyBatis一级缓存、二级缓存？
+A:一级缓存SqlSession级别，默认开启，同会话共享；二级缓存Mapper命名空间级别，多会话共享，需手动开启。
+
+Q:MyBatis动态SQL标签有哪些？
+A:if、where、choose-when-otherwise、foreach、trim、set，简化多条件拼接，避免多余逗号and。
+
+Q:MyBatis实体类和数据库字段映射方案？
+A:1.开启驼峰自动转换map-underscore-to-camel-case；2.@Column注解；3.result标签指定column-property。
+
+Q:MyBatis resultType和resultMap区别？
+A:resultType简单类型/实体，自动映射；resultMap自定义映射，支持关联查询、嵌套对象、字段别名转换。
+
+Q:MyBatis一对一、一对多关联查询怎么写？
+A:一对一<association>标签；一对多<collection>标签，支持嵌套查询、嵌套结果两种写法。
+
+Q:MyBatis分页原理？
+A:逻辑分页RowBounds查询全部数据再截取；物理分页limit依赖数据库；第三方分页插件PageHelper拦截SQL自动加limit。
+
+Q:PageHelper分页插件使用注意事项？
+A:分页语句紧跟查询SQL；多表关联避免count统计错误；并发场景防止分页参数污染。
+
+Q:MyBatis事务管理？
+A:原生JDBC事务；整合Spring后由Spring事务管理器接管，配合@Transactional注解。
+
+Q:MyBatis insert主键回填两种方式？
+A:1.useGeneratedKeys自增主键；2.<selectKey>查询数据库序列回填主键。
+
+Q:MyBatis映射文件namespace作用？
+A:绑定对应Mapper接口，保证接口方法与XML SQL一一对应，全局唯一。
+
+Q:MyBatis懒加载是什么？
+A:关联查询默认延迟加载，访问嵌套对象时才执行关联SQL，减少无效查询，需全局配置开启。
+
+Q:MyBatis Executor执行器三种类型？
+A:SIMPLE简单执行器；REUSE复用Statement；BATCH批量操作执行器。
+
+Q:MyBatis为什么解决JDBC硬编码痛点？
+A:SQL独立存XML，修改无需编译Java代码；参数自动绑定；结果集自动封装实体，减少模板代码。

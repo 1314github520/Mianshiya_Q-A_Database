@@ -1,0 +1,47 @@
+Q:SpringCloud和SpringBoot关系？
+A:SpringBoot快速开发单体微服务；SpringCloud一套微服务治理规范，基于SpringBoot实现服务注册、网关、配置等组件。
+
+Q:微服务和单体架构区别？
+A:单体所有模块打包一个应用，开发简单，扩容困难；微服务按业务拆分独立服务，独立部署扩容，运维复杂。
+
+Q:Nacos和Eureka区别？
+A:Nacos同时支持注册中心+配置中心，持久化、健康检查、权重负载；Eureka仅注册中心，已停止维护。
+
+Q:SpringCloud Gateway网关作用？
+A:路由转发、负载均衡、鉴权、限流、跨域、请求日志，替代旧版Zuul。
+
+Q:Feign远程调用原理？
+A:基于动态代理封装HTTP请求，接口注解定义远程API，内置负载均衡，简化RestTemplate调用。
+
+Q:负载均衡LoadBalancer和Ribbon？
+A:Ribbon客户端负载均衡；SpringCloud2020移除Ribbon，默认内置LoadBalancer。
+
+Q:服务熔断降级组件Sentinel作用？
+A:熔断、限流、降级、热点流量控制，防止服务雪崩，可视化监控配置。
+
+Q:分布式配置中心Nacos/Apollo作用？
+A:统一管理所有微服务配置，动态刷新无需重启服务，环境隔离。
+
+Q:分布式事务解决方案？
+A:Seata AT/TCC/SAGA；可靠消息最终一致性；最大努力通知。
+
+Q:SpringCloud OpenFeign超时配置？
+A:分Feign连接超时、读取超时，底层依赖HttpClient，需全局或接口单独配置。
+
+Q:微服务跨域统一处理方案？
+A:在Gateway网关层统一配置CORS，无需每个服务单独处理跨域。
+
+Q:服务注册发现完整流程？
+A:服务启动向Nacos注册；客户端定时拉取服务列表；网关/Feign本地缓存列表，负载均衡转发请求。
+
+Q:Sentinel限流规则类型？
+A:QPS限流、线程数限流、热点参数限流、系统规则、授权黑白名单。
+
+Q:Seata AT模式实现分布式事务原理？
+A:一阶段执行业务SQL记录undo_log，提交本地事务释放锁；二阶段提交删除undo_log，失败回滚undo_log。
+
+Q:微服务链路追踪Sleuth+Zipkin作用？
+A:生成traceId、spanId追踪全链路请求，定位慢接口、异常调用链。
+
+Q:SpringCloud Config缺点？
+A:仅配置中心，无注册中心；依赖Git；动态刷新需手动触发，功能弱于Nacos。

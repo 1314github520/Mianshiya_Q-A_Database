@@ -1,0 +1,59 @@
+Q:Java JDK、JRE、JVM三者关系？
+A:JVM是Java虚拟机，执行字节码；JRE=JVM+基础类库，仅运行程序；JDK=JRE+编译、调试工具，用于开发。
+
+Q:Java值传递和引用传递区别？
+A:Java只有值传递；基本类型传递变量副本；对象传递引用地址副本，修改对象内部属性会影响原对象。
+
+Q:接口interface和抽象类abstract class区别？
+A:抽象类用abstract修饰，单继承，可构造方法、实例变量；接口多实现，默认public，无实例变量，Java8+支持默认静态方法。
+
+Q:重写override和重载overload区别？
+A:重载：同一类，方法名相同参数列表不同；重写：父子类，方法名、参数、返回值完全一致，子类重写父类逻辑。
+
+Q:Java泛型擦除是什么？
+A:编译后泛型类型被清除，字节码统一转为Object；运行期无法获取泛型真实类型，需通过反射/子类保留泛型。
+
+Q:ArrayList和LinkedList区别？
+A:ArrayList底层数组，随机查询快，头尾插入删除慢；LinkedList双向链表，查询慢，频繁插入删除性能更好。
+
+Q:HashMap底层原理？
+A:数组+链表+红黑树；key计算hash定位桶，链表长度超过8转为红黑树，低于6退回链表，解决哈希冲突。
+
+Q:HashMap线程不安全问题？
+A:多线程扩容、put会出现死循环、数据丢失；并发场景用ConcurrentHashMap。
+
+Q:Java GC垃圾回收机制？
+A:分代回收：年轻代Eden/Survivor、老年代；标记清除、复制、标记整理三种回收算法；CMS/G1/ZGC垃圾收集器。
+
+Q:volatile关键字作用？
+A:保证变量可见性，禁止指令重排；不保证原子性，适合状态标记，不能替代锁。
+
+Q:synchronized和Lock区别？
+A:synchronized自动释放锁，非公平；Lock手动加解锁，支持公平锁、可中断、读写锁、限时等待。
+
+Q:Java IO和NIO区别？
+A:IO同步阻塞，单线程只能处理一个连接；NIO同步非阻塞，多路复用Selector，单线程管理大量网络连接。
+
+Q:String、StringBuilder、StringBuffer区别？
+A:String不可变，拼接产生新对象；StringBuilder线程不安全、效率高；StringBuffer加synchronized，线程安全。
+
+Q:Java异常体系Error和Exception？
+A:Error系统级致命错误，无法捕获处理；Exception业务异常，分运行时异常RuntimeException和受检异常。
+
+Q:try-with-resources语法作用？
+A:实现AutoCloseable接口的资源自动关闭，无需手动finally释放流、连接。
+
+Q:Java8 Stream流优缺点？
+A:优点：流式链式调用，代码简洁，支持并行流；缺点：中间操作惰性求值，无法多次遍历，调试困难。
+
+Q:深拷贝和浅拷贝实现方式？
+A:浅拷贝：clone()、构造函数；深拷贝：序列化、递归复制、第三方工具类。
+
+Q:什么是双亲委派模型？
+A:类加载器优先委托父加载器加载类，防止核心类被篡改，保证Java安全。
+
+Q:Java线程池核心参数？
+A:核心线程数、最大线程数、阻塞队列、拒绝策略、空闲线程存活时间。
+
+Q:Java反射优缺点？
+A:优点：运行期动态创建对象、调用方法；缺点：破坏封装、性能低、失去编译期类型校验。

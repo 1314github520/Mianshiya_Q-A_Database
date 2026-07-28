@@ -1,0 +1,53 @@
+Q:SpringBoot相比Spring优势？
+A:自动配置AutoConfiguration，无需大量XML；内置Tomcat/Jetty；starter依赖简化版本管理；内置监控、开箱即用。
+
+Q:SpringBoot自动配置原理？
+A:META-INF/spring.factories加载AutoConfiguration类；条件注解@ConditionalOnClass按需创建Bean。
+
+Q:@Component、@Service、@Repository、@Controller区别？
+A:四者功能一致，均注册Bean；@Service业务层、@Repository持久层、@Controller控制层、@Component通用组件。
+
+Q:@Autowired和@Resource区别？
+A:@Autowired默认按类型注入；@Resource默认按名称匹配，JSR标准注解。
+
+Q:SpringBoot配置文件yml和properties区别？
+A:properties键值平铺，层级重复；yml缩进分层，简洁，支持对象、数组，中文需配置编码。
+
+Q:SpringBoot配置加载优先级？
+A:命令行参数 > 外部yml > 资源目录application.yml > bootstrap.yml(springcloud)。
+
+Q:@ConfigurationProperties作用？
+A:批量绑定yml/properties配置到实体类，支持类型校验，替代零散@Value。
+
+Q:SpringBoot全局异常处理怎么做？
+A:@RestControllerAdvice + @ExceptionHandler统一捕获所有控制器异常，返回标准化JSON。
+
+Q:SpringBoot拦截器Interceptor使用流程？
+A:实现HandlerInterceptor；注册WebMvcConfigurer；preHandle前置校验、postHandle视图处理、afterCompletion完成回调。
+
+Q:过滤器Filter和拦截器Interceptor区别？
+A:Filter Servlet原生，在进入Controller前执行；Interceptor Spring框架，可获取Controller方法信息，能拿到Spring上下文Bean。
+
+Q:SpringBoot Starter作用？
+A:封装依赖版本、自动配置类，引入starter自动导入对应组件，无需手动管理一堆依赖包。
+
+Q:SpringBoot内置Tomcat如何更换Jetty？
+A:排除tomcat starter，引入jetty依赖，自动切换web容器。
+
+Q:SpringBoot Actuator是什么？
+A:程序监控组件，暴露健康检查、内存、线程、日志端点，用于运维监控。
+
+Q:SpringBoot事务注解@Transactional失效场景？
+A:非public方法、自身调用无代理、异常被catch捕获、传播行为不支持事务、多线程。
+
+Q:SpringBoot热部署devtools原理？
+A:监控class文件变更，自动重启上下文；区分基础类加载器和项目类加载器，重启速度快。
+
+Q:SpringBoot跨域CORS解决方案？
+A:1.注解@CrossOrigin；2.全局CORS配置WebMvcConfigurer；3.Nginx反向代理处理跨域。
+
+Q:SpringBoot整合MyBatis核心依赖？
+A:mybatis-spring-boot-starter，自动配置SqlSessionFactory、Mapper扫描。
+
+Q:SpringBoot日志框架默认实现？
+A:默认SLF4J门面+Logback实现，可替换log4j2。
